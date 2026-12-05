@@ -9,6 +9,8 @@ import { useEffect, useState } from "react";
 import { View, StyleSheet, Pressable, Text, Image, ScrollView} from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import getProfileData from "@/utils/getProfileData";
+import follow from "@/utils/follow";
+import getIsFollowing from "@/utils/getIsFollowing";
 export default function WideProfile() {
     const router = useRouter()
     let {username} = useLocalSearchParams<{username:string}>()
@@ -17,19 +19,23 @@ export default function WideProfile() {
     }else{
         username = username.replace("@","")
     }
-    console.log(username)
     const [loading,setLoading] = useState(true)
     const [postsLoading,setPostsLoading] = useState(false)
     const [pfpUrl,setPfp] = useState("")
     const [name,setName] = useState("Guest")
+    const [userId,setId] = useState("guest")
     const [mediumChoice,setMediumChoice] = useState(1)
     const [postsList,setPosts] = useState<postProps[]>([])
     const [postsSeen,setSeenPosts] = useState(0)
+    const [isFollowed,setFollowed] = useState(false)
     useEffect(()=>{
     let setup = async ()=>{
         const userData = await getProfileData(username)
         setName(userData.name)
         setPfp(getProfileUrl(userData.pfp))
+        let following = await getIsFollowing(userData.id)
+        setFollowed(following)
+        setId(userData.id)
         setLoading(false)
         setPostsLoading(true)
     }
@@ -48,6 +54,11 @@ export default function WideProfile() {
     }
     loadPosts()
     },[postsLoading])
+    async function followUser(){
+        await follow(userId,isFollowed)
+        setFollowed(!isFollowed)
+        
+    }
     return (
     <ScrollView contentContainerStyle={styles.container}>
     {loading?(<Image
@@ -57,7 +68,7 @@ export default function WideProfile() {
     <View style={styles.content}>
     <Image source={{uri:pfpUrl}} style={styles.pfp}/>
     <Text style={styles.name}>{name}</Text>
-    <Button text={"Follow"} type={1} onClick={()=>{}} width="40%"/>
+    <Button text={isFollowed?"Followed":"Follow"} type={1} onClick={()=>followUser()} width="40%"/>
     <View style={styles.userContent}>
     <View style={styles.mediums}>
         <Pressable style={[styles.mediumChoice,styles.left,mediumChoice==1?styles.chosenMedium:null]} onPress={()=>setMediumChoice(1)}>
