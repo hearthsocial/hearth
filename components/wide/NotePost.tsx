@@ -5,6 +5,8 @@ import Octicons from "@expo/vector-icons/Octicons";
 import roundInteractions from "@/utils/roundInteractionData";
 import { postProps } from "@/utils/types";
 import uploadInteraction from "@/utils/uploadInteraction";
+import getIsFollowing from "@/utils/getIsFollowing";
+import follow from "@/utils/follow";
 export default function NotePost({
   name,
   pfp,
@@ -13,6 +15,7 @@ export default function NotePost({
   id,
   userLiked,
   userReposted,
+  accountId,
 }: postProps) {
   const [liked, setLiked] = useState(userLiked ?? false);
   const [reposted, setReposted] = useState(userReposted ?? false);
@@ -22,6 +25,13 @@ export default function NotePost({
   let lastLikedValue = useRef(userReposted ?? false);
   let lastRepostedValue = useRef(userReposted ?? false);
   let likeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(()=>{
+    let setup = async ()=>{
+      let isfollow = await getIsFollowing(accountId)
+      setIsFollowing(isfollow)
+    }
+    setup()
+  },[accountId])
   useEffect(() => {
     if (firstMount.current) {
       return;
@@ -50,7 +60,11 @@ export default function NotePost({
       2000,
     );
   }, [reposted]);
-
+  async function followUser(){
+          await follow(accountId,isFollowing)
+          setIsFollowing(!isFollowing)
+          
+      }
   return (
     <View style={styles.post}>
       <View style={styles.innerPost}>
@@ -59,7 +73,7 @@ export default function NotePost({
           <Text style={styles.name}>{name}</Text>
           <Pressable
             style={styles.follow}
-            onPress={() => setIsFollowing(!isFollowing)}
+            onPress={() => followUser()}
           >
             <View style={{ alignItems: "center" }}>
               <Text

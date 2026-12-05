@@ -14,6 +14,7 @@ interface unformattedData {
   followers: number;
   user_liked: boolean;
   user_reposted: boolean;
+  account_id:string;
 }
 //TODO: get rpc to do a join in the cloud to get pfp and name
 export default function formatPostData(postData: unformattedData[]) {
@@ -47,6 +48,7 @@ export default function formatPostData(postData: unformattedData[]) {
       followers: value.followers,
       userLiked: value.user_liked,
       userReposted: value.user_reposted,
+      accountId:value.account_id
     });
     runningList.push(value.post_id);
   });

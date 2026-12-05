@@ -33,4 +33,5 @@ export type postProps = {
   followers: number;
   userLiked: boolean;
   userReposted: boolean;
+  accountId:string;
 };
