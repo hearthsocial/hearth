@@ -15,7 +15,6 @@ export default function WideCreate() {
   const [isPublic, setPublic] = useState(true);
   const postNote = async function () {
     const id = await storage.getString("id");
-   console.log(id) 
     await supabase.from("posts").insert({
       postedby: id,
       text: noteText,
