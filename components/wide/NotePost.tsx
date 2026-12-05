@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   post: {
     width: "65%",
     borderWidth: 1,
-    height:180,
+    
     backgroundColor: "#f2ecdf",
     padding:5,
     borderRadius: 50,
