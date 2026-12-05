@@ -5,14 +5,16 @@ import Octicons from "@expo/vector-icons/Octicons";
 import getWidth from "@/utils/getWidth";
 import { supabase } from "@/utils/supabase";
 import storage from "@/utils/storage";
-import { useRouter } from "expo-router";
 import Tooltip from "react-native-walkthrough-tooltip";
+import { useRouter } from "expo-router";
 export default function WideCreate() {
+  const router = useRouter()
   const width = getWidth();
   const [selected, setSelected] = useState(1);
   const [noteText, setNoteText] = useState("");
   const [tags, setTags] = useState([]);
   const [isPublic, setPublic] = useState(true);
+  const [posted,setPosted] = useState(false)
   const postNote = async function () {
     const id = await storage.getString("id");
     await supabase.from("posts").insert({
@@ -22,6 +24,8 @@ export default function WideCreate() {
       type: 1,
       public: isPublic,
     });
+    setPosted(true)
+    setTimeout(()=>router.replace("/"),1000)
   };
   return (
     <View style={styles.container}>
@@ -66,6 +70,7 @@ export default function WideCreate() {
           </Pressable>
         </View>
         {selected == 1 && (
+          <View>
           <View style={styles.notesContainer}>
             <View style={styles.notesLookAlike}>
               <TextInput
@@ -80,7 +85,10 @@ export default function WideCreate() {
               </Pressable>
             </View>
           </View>
+          <Text style={styles.posted}>{posted&&("Note sucessfully posted! Redirecting soon...")}</Text>
+           </View>
         )}
+
         {selected == 2 && <Text style={styles.comingSoon}>Coming soon...</Text>}
         {selected == 3 && <Text style={styles.comingSoon}>Coming soon...</Text>}
         <Pressable style={styles.momentButton}>
@@ -217,4 +225,8 @@ const styles = StyleSheet.create({
     margin: 50,
     fontSize: 20,
   },
+  posted:{
+    color:"green",
+    textAlign:"center"
+  }
 });
