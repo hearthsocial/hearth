@@ -87,11 +87,13 @@ export default function WideProfile() {
               pfp={post.pfp}
               bottomData={post.bottomData}
               views={post.views}
-              key={`post#${+postsSeen - (20 - index)}`}
+              key={post.id}
               id={post.id}
               followers={post.followers}
               userLiked={post.userLiked}
-              userReposted={post.userReposted}/>))}
+              userReposted={post.userReposted}
+              accountId={post.accountId}
+              />))}
     </View>
     </View>
     </View>
