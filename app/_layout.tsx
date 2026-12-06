@@ -137,17 +137,17 @@ export default function RootLayout() {
                 <ProfileOption
                   name={"Settings"}
                   icon={"gear"}
-                  redirectTo={"/(wide)/(profile)/profile"}
+                  redirectTo={"/(wide)/(profile)/settings"}
                 />
                 <ProfileOption
                   name={"Customize"}
                   icon={"paintbrush"}
-                  redirectTo={"/(wide)/(profile)/profile"}
+                  redirectTo={"/(wide)/(profile)/customize"}
                 />
                 <ProfileOption
                   name={"Get Blaze"}
                   icon={"flame"}
-                  redirectTo={"/(wide)/(profile)/profile"}
+                  redirectTo={"/(wide)/(profile)/blaze"}
                   isBold
                 />
                 <ProfileOption
