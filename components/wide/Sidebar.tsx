@@ -68,7 +68,8 @@ export default function Sidebar() {
           Shots
         </Text>
       </Pressable>
-      <Pressable
+      
+       <Pressable
         onPress={() => router.push("/(wide)/(feeds)/clips")}
         style={styles.screens}
       >
@@ -87,6 +88,7 @@ export default function Sidebar() {
           Clips
         </Text>
       </Pressable>
+      
       <Pressable
         onPress={() => router.push("/(wide)/(feeds)/notes")}
         style={styles.screens}
@@ -106,7 +108,7 @@ export default function Sidebar() {
           Notes
         </Text>
       </Pressable>
-      <Pressable
+       {/** <Pressable
         onPress={() => router.push("/(wide)/doorstep")}
         style={styles.screens}
       >
@@ -127,6 +129,7 @@ export default function Sidebar() {
           Doorstep
         </Text>
       </Pressable>
+      */}
       <Pressable
         onPress={() => router.push("/(wide)/create")}
         style={styles.screens}

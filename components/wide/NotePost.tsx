@@ -101,17 +101,17 @@ export default function NotePost({
               {liked ? bottomData.likes[1] : bottomData.likes[0]}
             </Text>
           </Pressable>
-          <Pressable
+          {/**<Pressable
             style={styles.bottomItem}
             onPress={() => {
-              /**reply function */
+              //reply function 
             }}
           >
             <Octicons name={"reply"} size={20} />
             <Text style={{ fontFamily: "Rubik_400Regular", fontSize: 16 }}>
               {bottomData.replies[0]}
             </Text>
-          </Pressable>
+          </Pressable>*/}
           <Pressable
             style={styles.bottomItem}
             onPress={() => setReposted(!reposted)}
@@ -126,7 +126,7 @@ export default function NotePost({
               {reposted ? bottomData.reposts[1] : bottomData.reposts[0]}
             </Text>
           </Pressable>
-          <Pressable style={styles.bottomItem} onPress={() => setKept(!kept)}>
+          {/**<Pressable style={styles.bottomItem} onPress={() => setKept(!kept)}>
             <Octicons name={kept ? "bookmark-filled" : "bookmark"} size={20} />
             <Text
               style={{
@@ -136,7 +136,7 @@ export default function NotePost({
             >
               {kept ? bottomData.saves[1] : bottomData.saves[0]}
             </Text>
-          </Pressable>
+          </Pressable>*/}
         </View>
       </View>
     </View>
