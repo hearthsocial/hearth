@@ -76,7 +76,11 @@ export default function WideProfile() {
               id={post.id}
               followers={post.followers}
               userLiked={post.userLiked}
-              userReposted={post.userReposted}/>))}
+              userReposted={post.userReposted}
+              accountId={post.accountId}
+              />))
+              
+              }
     </View>
     </View>
     </View>
