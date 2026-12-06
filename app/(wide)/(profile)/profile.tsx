@@ -66,8 +66,10 @@ export default function WideProfile() {
             <Text style={[styles.mediumChoiceText,mediumChoice==3?styles.chosenMediumText:null]}>Clips</Text>
         </Pressable>
     </View>
+    {mediumChoice==1&&(
     <View style={styles.postsContainer}>
-    {postsList.map((post,index)=>(<NotePost name={post.name}
+    {postsList.map((post,index)=>(
+        <NotePost name={post.name}
               text={post.text}
               pfp={post.pfp}
               bottomData={post.bottomData}
@@ -78,10 +80,15 @@ export default function WideProfile() {
               userLiked={post.userLiked}
               userReposted={post.userReposted}
               accountId={post.accountId}
-              />))
-              
-              }
-    </View>
+              />))}
+              </View>
+              )}
+    {mediumChoice==2&&(
+        <Text style={styles.comingSoon}>Coming soon.</Text>
+    )}
+    {mediumChoice==3&&(
+        <Text style={styles.comingSoon}>Coming soon.</Text>
+    )}
     </View>
     </View>
     )}
@@ -146,5 +153,11 @@ const styles = StyleSheet.create({
         alignItems:"center",
         gap:10,
         marginTop:20
-    }
+    },
+    comingSoon: {
+    margin: 30,
+    fontFamily: "Rubik_400Regular",
+    fontSize: 30,
+    textAlign:"center"
+  },
 })
