@@ -80,7 +80,7 @@ export default function WideText() {
             margin: 20,
           }}
         >
-          {formattedData?.map((post, index) => (
+          {selectedFocus==1?(formattedData?.map((post, index) => (
             <NotePost
               name={post.name}
               text={post.text}
@@ -94,7 +94,7 @@ export default function WideText() {
               userReposted={post.userReposted}
               accountId={post.accountId}
             />
-          ))}
+          ))):(<Text style={styles.comingSoon}>Coming soon.</Text>)}
         </ScrollView>
       )}
     </View>
@@ -122,5 +122,10 @@ const styles = StyleSheet.create({
   selected: {
     color: "black",
     fontFamily: "Rubik_500Medium",
+  },
+  comingSoon: {
+    margin: 30,
+    fontFamily: "Rubik_400Regular",
+    fontSize: 30,
   },
 });
